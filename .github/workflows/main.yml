@@ -7,9 +7,7 @@ on:
     branches:
       - main
     paths:
-      - 'desktop/**'
-      - 'app/**'
-      - 'package.json'
+      - 'INCOG-IoT/**'
       - '.github/workflows/main.yml'
 
 jobs:
@@ -25,17 +23,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: INCOG-IoT/package-lock.json
 
       - name: Install dependencies
+        working-directory: INCOG-IoT
         run: npm ci
 
       - name: Build Windows installer
+        working-directory: INCOG-IoT
         run: npm run dist -- --publish never
 
-      - name: Upload installer
+      - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: INCOG-Windows-Installer
-          path: dist/*.exe
+          path: INCOG-IoT/release/*.exe
           if-no-files-found: error
           retention-days: 30
