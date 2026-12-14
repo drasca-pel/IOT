@@ -1,8 +1,8 @@
 {
   "name": "incog-iot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Offline-first local ESP32 control platform",
+  "description": "Local-first ESP32 IoT control dashboard with TFT/OLED display support",
   "main": "desktop/main.cjs",
   "scripts": {
     "start": "electron .",
