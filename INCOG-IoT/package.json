@@ -1,0 +1,33 @@
+{
+  "name": "incog-iot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first local ESP32 control platform",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.incog.iot",
+    "productName": "INCOG IoT",
+    "files": [
+      "app/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "INCOG-IoT-Setup-${version}.${ext}"
+    }
+  }
+}

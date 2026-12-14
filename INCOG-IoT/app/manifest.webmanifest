@@ -1,0 +1,9 @@
+{
+  "name": "INCOG IoT",
+  "short_name": "INCOG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "description": "Offline-first local ESP32 control dashboard"
+}
